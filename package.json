@@ -1,0 +1,20 @@
+{
+  "name": "leerlingenmonitor-personal",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "npm run db:migrate && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "SETUP_KEY": {
+        "description": "Kies een unieke willekeurige installatiecode van minstens 24 tekens. Bewaar deze veilig."
+      }
+    }
+  }
+}
